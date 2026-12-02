@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four-Step Verification</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="card">
+  <h1 id="title">Secure access</h1>
+  <p class="sub" id="sub"></p>
+  <div class="steps" id="steps"><div></div><div></div><div></div><div></div></div>
+
+  <!-- Register -->
+  <section id="v-register" class="hide">
+    <label for="ru">Username</label><input id="ru" autocomplete="username">
+    <label for="rp">Password (min 8 characters)</label><input id="rp" type="password" autocomplete="new-password">
+    <label for="rm">Mobile or email (for OTP)</label><input id="rm">
+    <button id="btnRegFace">Next: enroll face</button>
+    <button class="link" data-go="login">I already have an account</button>
+  </section>
+
+  <!-- Camera (enroll / face / liveness) -->
+  <section id="v-cam" class="hide">
+    <div class="cam"><video id="video" autoplay muted playsinline></video><canvas id="overlay"></canvas></div>
+    <button id="btnCam"></button>
+  </section>
+
+  <!-- Login password -->
+  <section id="v-login" class="hide">
+    <label for="lu">Username</label><input id="lu" autocomplete="username">
+    <label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password">
+    <button id="btnLogin">Continue</button>
+    <button class="link" data-go="register">Create an account</button>
+  </section>
+
+  <!-- OTP -->
+  <section id="v-otp" class="hide">
+    <div class="otp" id="otpBoxes"></div>
+    <button id="btnOtp">Verify code</button>
+    <button class="link" id="btnResend">Resend code</button>
+  </section>
+
+  <!-- Success -->
+  <section id="v-done" class="hide">
+    <div class="big">✔</div>
+    <button id="btnOut">Sign out</button>
+  </section>
+
+  <div class="msg" id="msg" role="status"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/dist/face-api.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
